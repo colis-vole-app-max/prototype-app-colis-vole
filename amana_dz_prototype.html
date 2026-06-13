@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amana DZ — نموذج التطبيق</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amana-green: #0A7C5C;
+    --amana-green-light: #12A87A;
+    --amana-green-pale: #E8F7F2;
+    --amana-green-dark: #065940;
+    --amana-gold: #D4A853;
+    --amana-gold-light: #F0C97A;
+    --amana-red: #C0392B;
+    --amana-red-light: #FDECEA;
+    --amana-orange: #E67E22;
+    --amana-blue: #2980B9;
+    --amana-blue-light: #EBF5FB;
+    --bg-main: #F0F4F2;
+    --bg-card: #FFFFFF;
+    --text-primary: #1A2E25;
+    --text-secondary: #5A7A6E;
+    --text-muted: #94A89F;
+    --border: #D8E8E0;
+    --shadow: 0 4px 24px rgba(10,124,92,0.10);
+    --shadow-lg: 0 8px 40px rgba(10,124,92,0.15);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--amana-green-dark);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--amana-gold);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--amana-green-dark);
+  }
+
+  .logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    opacity: 0.7;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ===== TAB NAV ===== */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    padding: 20px 32px 0;
+    border-bottom: 2px solid var(--border);
+    background: white;
+  }
+
+  .tab-btn {
+    padding: 14px 28px;
+    border: none;
+    background: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab-btn.active {
+    color: var(--amana-green);
+    border-bottom-color: var(--amana-green);
+  }
+
+  .tab-btn:hover:not(.active) { color: var(--text-secondary); }
+
+  /* ===== MAIN LAYOUT ===== */
+  .main-content {
+    display: none;
+    padding: 32px;
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .main-content.active { display: flex; flex-direction: column; }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--amana-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+
+  /* ===== PHONE FRAMES ROW ===== */
+  .phones-row {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    align-items: flex-start;
+  }
+
+  .phone-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .phone-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--amana-green-pale);
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .phone-label.active-step {
+    background: var(--amana-green);
+    color: white;
+    border-color: var(--amana-green);
+  }
+
+  .phone-frame {
+    width: 280px;
+    background: #1A1A2E;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 2px #333;
+    position: relative;
+  }
+
+  .phone-notch {
+    width: 80px;
+    height: 26px;
+    background: #1A1A2E;
+    border-radius: 0 0 16px 16px;
+    margin: 0 auto 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .phone-screen {
+    background: var(--bg-main);
+    border-radius: 28px;
+    overflow: hidden;
+    min-height: 560px;
+    position: relative;
+  }
+
+  /* ===== SCREEN COMPONENTS ===== */
+  .screen-header {
+    background: var(--amana-green);
+    padding: 16px 16px 20px;
+    color: white;
+  }
+
+  .screen-header-dark {
+    background: var(--amana-green-dark);
+    padding: 16px 16px 20px;
+    color: white;
+  }
+
+  .screen-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .screen-subtitle {
+    font-size: 11px;
+    opacity: 0.75;
+    font-weight: 400;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 16px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .step-dot.done {
+    background: var(--amana-green);
+    color: white;
+  }
+
+  .step-dot.current {
+    background: var(--amana-gold);
+    color: white;
+    box-shadow: 0 0 0 3px rgba(212,168,83,0.3);
+  }
+
+  .step-dot.pending {
+    background: var(--border);
+    color: var(--text-muted);
+  }
+
+  .step-arrow {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .step-arrow.done { background: var(--amana-green); }
+
+  /* ===== FORM ELEMENTS ===== */
+  .screen-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .field-input {
+    background: #F8FAF9;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--text-primary);
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .field-input.filled {
+    border-color: var(--amana-green);
+    background: var(--amana-green-pale);
+  }
+
+  .field-input .icon { font-size: 14px; }
+
+  .field-group { display: flex; flex-direction: column; }
+
+  .upload-zone {
+    border: 2px dashed var(--amana-green-light);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+    background: var(--amana-green-pale);
+    cursor: pointer;
+  }
+
+  .upload-zone.done {
+    border-style: solid;
+    border-color: var(--amana-green);
+    background: #E0F5ED;
+  }
+
+  .upload-icon { font-size: 24px; margin-bottom: 4px; }
+  .upload-text { font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #F8FAF9;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .checkbox {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 2px solid var(--amana-green);
+    background: white;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .checkbox.checked {
+    background: var(--amana-green);
+    border-color: var(--amana-green);
+    color: white;
+    font-size: 11px;
+  }
+
+  .checkbox-text { font-size: 10px; color: var(--text-secondary); line-height: 1.4; }
+
+  .btn-primary {
+    background: var(--amana-green);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 13px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(10,124,92,0.3);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--amana-green);
+    border: 2px solid var(--amana-green);
+    border-radius: var(--radius-sm);
+    padding: 11px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .btn-danger {
+    background: var(--amana-red);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 11px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .btn-gold {
+    background: var(--amana-gold);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 13px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(212,168,83,0.4);
+  }
+
+  /* ===== AIRPORT SELECTOR ===== */
+  .airport-section {
+    margin-bottom: 8px;
+  }
+
+  .airport-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .badge-green { background: #E0F5ED; color: var(--amana-green-dark); }
+  .badge-yellow { background: #FEF9E7; color: #A07C10; }
+  .badge-orange { background: #FDF2E9; color: #784212; }
+
+  .airport-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .airport-item.available {
+    background: white;
+    border: 1.5px solid var(--border);
+  }
+
+  .airport-item.available:hover, .airport-item.selected {
+    border-color: var(--amana-green);
+    background: var(--amana-green-pale);
+  }
+
+  .airport-item.coming-soon {
+    background: #F8F8F8;
+    border: 1.5px dashed #DDD;
+    opacity: 0.6;
+  }
+
+  .airport-code {
+    background: var(--amana-green);
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    min-width: 32px;
+    text-align: center;
+  }
+
+  .airport-name { font-size: 10px; font-weight: 600; color: var(--text-primary); flex: 1; }
+  .airport-routes { font-size: 9px; color: var(--text-muted); }
+
+  /* ===== REQUEST CARD ===== */
+  .request-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .request-card.new { border-color: var(--amana-green); }
+
+  .request-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--amana-green);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+
+  .sender-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--amana-green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    border: 2px solid var(--amana-green);
+  }
+
+  .verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: var(--amana-blue-light);
+    color: var(--amana-blue);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+  }
+
+  .info-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .info-chip {
+    background: #F0F4F2;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 10px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .stars {
+    color: var(--amana-gold);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .btn-accept {
+    flex: 1;
+    background: var(--amana-green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .btn-reject {
+    flex: 1;
+    background: var(--amana-red-light);
+    color: var(--amana-red);
+    border: 1px solid #FADBD8;
+    border-radius: 8px;
+    padding: 9px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ===== VERIFICATION SESSION ===== */
+  .verify-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .verify-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #F0F0F0;
+  }
+
+  .verify-step:last-child { border-bottom: none; }
+
+  .verify-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--amana-green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .verify-num.pending {
+    background: var(--border);
+    color: var(--text-muted);
+  }
+
+  .verify-text { font-size: 11px; color: var(--text-secondary); line-height: 1.4; flex: 1; }
+  .verify-title { font-size: 12px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+
+  /* ===== CHECKLIST ===== */
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+
+  .check-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+
+  .check-circle.done {
+    background: var(--amana-green);
+    border-color: var(--amana-green);
+    color: white;
+  }
+
+  .check-circle.current {
+    border-color: var(--amana-gold);
+    background: var(--amana-gold);
+    color: white;
+  }
+
+  .check-label { font-size: 11px; font-weight: 600; flex: 1; }
+  .check-time { font-size: 9px; color: var(--text-muted); }
+
+  /* ===== TIMELINE ===== */
+  .timeline { padding: 4px 0; }
+
+  .timeline-item {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 12px;
+    position: relative;
+  }
+
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 9px;
+    top: 20px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item.done::after { background: var(--amana-green); }
+
+  .timeline-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    z-index: 1;
+  }
+
+  .timeline-dot.done { background: var(--amana-green); color: white; }
+  .timeline-dot.current { background: var(--amana-gold); color: white; box-shadow: 0 0 0 4px rgba(212,168,83,0.2); }
+
+  .timeline-content { flex: 1; }
+  .timeline-title { font-size: 11px; font-weight: 700; color: var(--text-primary); }
+  .timeline-time { font-size: 10px; color: var(--text-muted); }
+
+  /* ===== ALERT BOXES ===== */
+  .alert-warning {
+    background: #FEF9E7;
+    border: 1.5px solid #F9CA5A;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .alert-danger {
+    background: var(--amana-red-light);
+    border: 1.5px solid #FADBD8;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .alert-info {
+    background: var(--amana-blue-light);
+    border: 1.5px solid #AED6F1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .alert-success {
+    background: var(--amana-green-pale);
+    border: 1.5px solid var(--amana-green-light);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .alert-icon { font-size: 14px; flex-shrink: 0; }
+  .alert-text { font-size: 10px; color: var(--text-secondary); line-height: 1.5; }
+  .alert-title { font-size: 11px; font-weight: 700; margin-bottom: 2px; }
+
+  /* ===== PRICE CARD ===== */
+  .price-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    border: 1.5px solid var(--border);
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid #F5F5F5;
+  }
+
+  .price-row.total {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--amana-green);
+    border-bottom: none;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 2px solid var(--border);
+  }
+
+  .price-value { font-weight: 700; color: var(--text-primary); }
+
+  .savings-badge {
+    background: var(--amana-green);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  /* ===== PAYMENT OPTIONS ===== */
+  .payment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+  }
+
+  .payment-option.selected {
+    border-color: var(--amana-green);
+    background: var(--amana-green-pale);
+  }
+
+  .payment-logo {
+    width: 36px;
+    height: 24px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .radio-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radio-dot.selected {
+    border-color: var(--amana-green);
+  }
+
+  .radio-dot.selected::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amana-green);
+  }
+
+  /* ===== EARNINGS CARD ===== */
+  .earnings-card {
+    background: linear-gradient(135deg, var(--amana-green-dark), var(--amana-green));
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .earnings-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .earnings-label { font-size: 12px; opacity: 0.8; margin-bottom: 8px; }
+  .earnings-amount { font-size: 32px; font-weight: 900; letter-spacing: -1px; }
+  .earnings-sub { font-size: 11px; opacity: 0.7; margin-top: 4px; }
+
+  /* ===== REWARDS CARD ===== */
+  .rewards-card {
+    background: linear-gradient(135deg, var(--amana-gold), #C49438);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    color: white;
+  }
+
+  .rewards-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .rewards-text { font-size: 10px; opacity: 0.9; line-height: 1.5; }
+
+  /* ===== TRACKING ===== */
+  .tracking-card {
+    background: white;
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    border: 1.5px solid var(--amana-green);
+  }
+
+  .tracking-id {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amana-green);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tracking-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #FEF9E7;
+    color: #A07C10;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+
+  /* ===== CHAT ===== */
+  .chat-container {
+    background: #ECE5DD;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .chat-header {
+    background: var(--amana-green-dark);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+  }
+
+  .chat-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; min-height: 120px; }
+
+  .chat-msg {
+    max-width: 80%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .chat-msg.sender { background: white; align-self: flex-end; }
+  .chat-msg.traveler { background: #DCF8C6; align-self: flex-start; }
+  .chat-msg.amana {
+    background: var(--amana-green);
+    color: white;
+    align-self: center;
+    text-align: center;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  .chat-time { font-size: 8px; color: var(--text-muted); margin-top: 2px; text-align: left; }
+
+  /* ===== ADMIN PANEL ===== */
+  .admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--amana-green);
+  }
+
+  .stat-card.gold::after { background: var(--amana-gold); }
+  .stat-card.blue::after { background: var(--amana-blue); }
+  .stat-card.red::after { background: var(--amana-red); }
+
+  .stat-icon { font-size: 28px; margin-bottom: 8px; }
+  .stat-value { font-size: 28px; font-weight: 900; color: var(--text-primary); }
+  .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+  .stat-change { font-size: 11px; color: var(--amana-green); font-weight: 600; margin-top: 4px; }
+
+  .admin-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+  }
+
+  .admin-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .admin-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .admin-table { width: 100%; border-collapse: collapse; }
+  .admin-table th {
+    text-align: right;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: #F8FAF9;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-table td {
+    padding: 12px;
+    font-size: 12px;
+    border-bottom: 1px solid #F5F5F5;
+    color: var(--text-secondary);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .status-pill.pending { background: #FEF9E7; color: #A07C10; }
+  .status-pill.active { background: var(--amana-green-pale); color: var(--amana-green-dark); }
+  .status-pill.completed { background: #EAF7FF; color: #1A5F8A; }
+  .status-pill.flagged { background: var(--amana-red-light); color: var(--amana-red); }
+
+  .alert-item {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+
+  .alert-item.urgent { background: var(--amana-red-light); border: 1px solid #FADBD8; }
+  .alert-item.info { background: var(--amana-blue-light); border: 1px solid #AED6F1; }
+  .alert-item.success { background: var(--amana-green-pale); border: 1px solid var(--border); }
+
+  .content-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .content-chip {
+    padding: 8px 6px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    background: white;
+    cursor: pointer;
+  }
+
+  .content-chip.selected {
+    border-color: var(--amana-green);
+    background: var(--amana-green-pale);
+    color: var(--amana-green-dark);
+  }
+
+  /* ===== SCROLLBAR ===== */
+  .phones-row::-webkit-scrollbar { height: 4px; }
+  .phones-row::-webkit-scrollbar-track { background: var(--border); border-radius: 2px; }
+  .phones-row::-webkit-scrollbar-thumb { background: var(--amana-green); border-radius: 2px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .admin-stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .admin-grid { grid-template-columns: 1fr; }
+    .tab-btn { padding: 12px 16px; font-size: 13px; }
+  }
+
+  .divider-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 8px 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .login-link {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .login-link span { color: var(--amana-blue); font-weight: 700; }
+
+  .gps-note {
+    background: #F0F4F2;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px dashed var(--border);
+  }
+
+  .flag { font-size: 14px; }
+
+  .section-divider {
+    border: none;
+    border-top: 2px dashed var(--border);
+    margin: 8px 0;
+  }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+
+  .tag {
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+    background: var(--amana-green-pale);
+    color: var(--amana-green-dark);
+    border: 1px solid var(--border);
+  }
+
+  .contract-box {
+    background: #FFFDF0;
+    border: 1.5px solid var(--amana-gold);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .contract-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amana-gold);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .contract-text { font-size: 9px; color: var(--text-secondary); line-height: 1.5; }
+
+  .sig-line {
+    border-top: 1.5px solid var(--border);
+    margin-top: 8px;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .sig-block { font-size: 9px; color: var(--text-muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="logo">
+    <div class="logo-icon">أ</div>
+    <div>
+      <div class="logo-text">Amana DZ</div>
+      <div class="logo-sub">نموذج التطبيق التفاعلي</div>
+    </div>
+  </div>
+  <div style="color:rgba(255,255,255,0.6);font-size:12px;">MVP — الإصدار التجريبي الأول</div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('traveler')">✈️ المسافر — 6 خطوات</button>
+  <button class="tab-btn" onclick="showTab('sender')">📦 المرسل — 6 خطوات</button>
+  <button class="tab-btn" onclick="showTab('admin')">🛡️ إدارة Amana DZ</button>
+</div>
+
+<!-- ========== TRAVELER FLOW ========== -->
+<div id="traveler" class="main-content active">
+  <div>
+    <div class="section-title">مسار المسافر</div>
+    <div class="section-desc">6 خطوات من التسجيل حتى استلام أجر الرحلة</div>
+  </div>
+
+  <div class="phones-row">
+
+    <!-- STEP 1 -->
+    <div class="phone-container">
+      <div class="phone-label active-step">الخطوة 1 — التسجيل</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header">
+            <div class="screen-title">✈️ انضم كمسافر</div>
+            <div class="screen-subtitle">أنظم لفريق Amana DZ</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot current">1</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">2</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">3</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">4</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="field-group">
+              <span class="field-label">الاسم الكامل</span>
+              <div class="field-input filled"><span class="icon">👤</span> أحمد بن علي</div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">رقم الهاتف</span>
+              <div class="field-input filled"><span class="icon">📱</span> 0550 XXX XXX</div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">البريد الإلكتروني</span>
+              <div class="field-input"><span class="icon">✉️</span> example@mail.com</div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">كلمة المرور</span>
+              <div class="field-input"><span class="icon">🔒</span> ••••••••</div>
+            </div>
+            <div class="upload-zone done">
+              <div class="upload-icon">🪪</div>
+              <div class="upload-text">✅ بطاقة التعريف الوطنية — وجه وخلف</div>
+            </div>
+            <div class="upload-zone">
+              <div class="upload-icon">📘</div>
+              <div class="upload-text">جواز السفر (اختياري)</div>
+            </div>
+            <div class="checkbox-row">
+              <div class="checkbox checked">✓</div>
+              <div class="checkbox-text"><strong>موافقة صريحة على معالجة البيانات الشخصية</strong> — وفق القانون 18-07</div>
+            </div>
+            <div class="checkbox-row">
+              <div class="checkbox checked">✓</div>
+              <div class="checkbox-text"><strong>أتحمل المسؤولية الجمركية الكاملة</strong> عن كل ما أحمله عبر الحدود</div>
+            </div>
+            <div class="checkbox-row">
+              <div class="checkbox"></div>
+              <div class="checkbox-text">أمن البيانات وإجراءات الحماية من التسريب</div>
+            </div>
+            <div class="btn-primary">إنشاء حساب المسافر ✈️</div>
+            <div class="login-link">لديك حساب؟ <span>تسجيل الدخول</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 2 — نشر الرحلة</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header">
+            <div class="screen-title">✈️ معلومات رحلتي</div>
+            <div class="screen-subtitle">حدد تفاصيل رحلتك</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot current">2</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">3</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">4</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="field-group">
+              <span class="field-label">مطار الانطلاق 🇩🇿</span>
+              <div class="airport-section">
+                <div class="airport-badge badge-green">🟢 متاح الآن</div>
+                <div class="airport-item selected">
+                  <div class="airport-code">ALG</div>
+                  <div>
+                    <div class="airport-name">الجزائر العاصمة — هواري بومدين</div>
+                    <div class="airport-routes">→ CDG / ORY / MRS / BCN / MAD</div>
+                  </div>
+                  <div>✅</div>
+                </div>
+                <div class="airport-item available">
+                  <div class="airport-code">ORN</div>
+                  <div>
+                    <div class="airport-name">وهران — أحمد بن بلة</div>
+                    <div class="airport-routes">→ CDG / MRS / LYS / BCN</div>
+                  </div>
+                </div>
+                <div class="airport-badge badge-yellow" style="margin-top:6px">🟡 قريباً</div>
+                <div class="airport-item coming-soon">
+                  <div class="airport-code" style="background:#aaa">BJA</div>
+                  <div><div class="airport-name">بجاية — عبان رمضان</div></div>
+                  <div style="font-size:9px;color:#aaa">أعلمني</div>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">مطار الوجهة 🌍</span>
+              <div class="airport-item selected" style="margin-bottom:4px">
+                <div class="flag">🇫🇷</div>
+                <div>
+                  <div class="airport-name">Paris — Charles de Gaulle</div>
+                  <div class="airport-routes">CDG — France</div>
+                </div>
+                <div>✅</div>
+              </div>
+              <div class="airport-item coming-soon">
+                <div class="flag">🇹🇷</div>
+                <div><div class="airport-name">Istanbul — IST</div></div>
+                <div style="font-size:9px;color:#aaa">قريباً</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <div class="field-group">
+                <span class="field-label">تاريخ الإقلاع</span>
+                <div class="field-input filled"><span class="icon">📅</span> 20/05/2026</div>
+              </div>
+              <div class="field-group">
+                <span class="field-label">ساعة الإقلاع</span>
+                <div class="field-input filled"><span class="icon">🕐</span> 09:30</div>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">الشركة الجوية</span>
+              <div class="field-input filled"><span class="icon">✈️</span> Air Algérie</div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">الحيز المتاح للحمل (كغ)</span>
+              <div class="field-input filled"><span class="icon">⚖️</span> 10 كغ متاحة</div>
+            </div>
+            <div class="alert-danger">
+              <div class="alert-icon">⚠️</div>
+              <div class="alert-text"><strong>تنبيه قانوني:</strong> أنت مسؤول جمركياً عن كل ما تحمله. لا تقبل طروداً مجهولة المحتوى.</div>
+            </div>
+            <div class="btn-primary">نشر الرحلة 🚀</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 3 — استقبال الطلبات</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header">
+            <div class="screen-title">🔔 الطلبات الواردة</div>
+            <div class="screen-subtitle">اختر الطرد المناسب</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot current">3</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">4</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="request-card new">
+              <div class="request-badge">🔔 طلب جديد</div>
+              <div class="sender-info">
+                <div class="avatar">👤</div>
+                <div style="flex:1">
+                  <div style="font-size:12px;font-weight:700">فاطمة الزهراء بوعلي</div>
+                  <div class="verified-badge">✅ موثق</div>
+                </div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <div class="info-row">
+                <div class="info-chip">📦 3.5 كغ</div>
+                <div class="info-chip">👗 ملابس</div>
+                <div class="info-chip">🏷️ 8,500 دج</div>
+              </div>
+              <div class="info-row">
+                <div class="info-chip">🇩🇿 الجزائر → 🇫🇷 باريس</div>
+                <div class="info-chip">🛡️ تأمين مُفعَّل</div>
+              </div>
+              <div class="action-row">
+                <button class="btn-accept">✅ قبول</button>
+                <button class="btn-reject">✗ رفض</button>
+              </div>
+            </div>
+            <div class="request-card">
+              <div class="sender-info">
+                <div class="avatar">👤</div>
+                <div style="flex:1">
+                  <div style="font-size:12px;font-weight:700">كريم مسعود</div>
+                  <div class="verified-badge">✅ موثق</div>
+                </div>
+                <div class="stars">★★★★☆</div>
+              </div>
+              <div class="info-row">
+                <div class="info-chip">📦 2 كغ</div>
+                <div class="info-chip">📄 وثائق</div>
+                <div class="info-chip">🏷️ 4,200 دج</div>
+              </div>
+              <div class="action-row">
+                <button class="btn-accept">✅ قبول</button>
+                <button class="btn-reject">✗ رفض</button>
+              </div>
+            </div>
+            <div class="alert-info">
+              <div class="alert-icon">ℹ️</div>
+              <div class="alert-text">بعد القبول، سيُنشأ تلقائياً دردشة ثلاثية (مرسل + مسافر + Amana DZ)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 4 — جلسة التحقق</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header-dark">
+            <div class="screen-title">🛡️ جلسة التحقق مع Amana</div>
+            <div class="screen-subtitle">يوم الإقلاع — قبل الصعود</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot current">4</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="verify-card" style="border-color:var(--amana-gold)">
+              <div style="font-size:12px;font-weight:700;color:var(--amana-gold);margin-bottom:8px">📍 بطاقة الموعد</div>
+              <div class="info-row">
+                <div class="info-chip">📅 20/05/2026</div>
+                <div class="info-chip">🕐 07:30 ص</div>
+              </div>
+              <div class="info-chip" style="display:block;margin-bottom:4px">📌 نقطة Amana DZ — بوابة المطار الدولي</div>
+            </div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:6px">✅ قائمة التحقق الإلزامية</div>
+            <div class="checklist-item">
+              <div class="check-circle done">✓</div>
+              <div class="check-label">① التحقق من وثائق المسافر والمرسل</div>
+              <div class="check-time">07:32</div>
+            </div>
+            <div class="checklist-item">
+              <div class="check-circle done">✓</div>
+              <div class="check-label">② فتح الطرد وفحص المحتوى</div>
+              <div class="check-time">07:38</div>
+            </div>
+            <div class="checklist-item">
+              <div class="check-circle current">●</div>
+              <div class="check-label">③ تصوير المحتوى (3 صور دليل رسمي)</div>
+              <div class="check-time">الآن</div>
+            </div>
+            <div class="checklist-item">
+              <div class="check-circle"></div>
+              <div class="check-label">④ توقيع اتفاقية النقل الرسمية</div>
+              <div class="check-time">—</div>
+            </div>
+            <div class="checklist-item">
+              <div class="check-circle"></div>
+              <div class="check-label">⑤ التغليف والختم الأمني</div>
+              <div class="check-time">—</div>
+            </div>
+            <div class="contract-box">
+              <div class="contract-title">📜 اتفاقية نقل بالأمانة</div>
+              <div class="contract-text">Contrat de transport à titre onéreux entre particuliers — يُقرّ الأطراف الثلاثة بمسؤولياتهم الجمركية والقانونية.</div>
+              <div class="sig-line">
+                <div class="sig-block">المرسل<br>— — —</div>
+                <div class="sig-block">المسافر<br>— — —</div>
+                <div class="sig-block">Amana DZ<br>— — —</div>
+              </div>
+            </div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:4px">ملاحظات الجلسة:</div>
+            <div class="field-input" style="min-height:50px;align-items:flex-start;padding-top:8px;font-size:10px;color:var(--text-muted)">أكتب أي ملاحظة أو تجاوز...</div>
+            <div class="btn-primary" style="background:var(--amana-gold)">✅ إتمام الجلسة وتسليم الطرد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 5 — تأكيد الإقلاع</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header">
+            <div style="text-align:center;padding:8px 0">
+              <div style="font-size:40px">✈️</div>
+              <div class="screen-title" style="font-size:18px">رحلة موفقة!</div>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot current">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="tracking-card">
+              <div style="text-align:center;font-size:13px;font-weight:700;margin-bottom:8px">
+                🇩🇿 الجزائر → 🇫🇷 باريس CDG
+              </div>
+              <div style="text-align:center;font-size:11px;color:var(--text-muted)">
+                09:30 | رقم الرحلة AH1024
+              </div>
+            </div>
+            <div class="alert-info">
+              <div class="alert-icon">📋</div>
+              <div>
+                <div class="alert-title">إجراءات عند الوصول</div>
+                <div class="alert-text">
+                  • إخراج الطرد فوراً من الأمتعة<br>
+                  • إرسال تأكيد الوصول في الدردشة مع ذكر الوقت الفعلي<br>
+                  • التواصل مع المستلم (الرقم في التطبيق)<br>
+                  • تسليم الطرد والتصوير كدليل
+                </div>
+              </div>
+            </div>
+            <div class="rewards-card">
+              <div class="rewards-title">🎁 برنامج مكافآت المسافرين</div>
+              <div class="rewards-text">كلما زاد تقييمك وعدد الطرود الناجحة، زادت فرصتك في خصم تصل إلى 100% من تذكرة سفرك القادمة!</div>
+            </div>
+            <div class="btn-primary" style="background:var(--amana-green)">✈️ تأكيد الإقلاع</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 6 — التسليم والأجر</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header-dark">
+            <div class="screen-title">💰 تسليم وكسب</div>
+            <div class="screen-subtitle">خطواتك الأخيرة</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot done">✓</div>
+            <div class="step-arrow done"></div>
+            <div class="step-dot current">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="earnings-card">
+              <div class="earnings-label">أرباح هذه الرحلة</div>
+              <div class="earnings-amount">6,800 دج</div>
+              <div class="earnings-sub">صافي بعد عمولة Amana (20%)</div>
+              <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:6px;margin-top:10px;font-size:10px">
+                💳 سيتم تحويل أجرك لـ CIB خلال 24 ساعة من تأكيد الاستلام
+              </div>
+            </div>
+            <div style="font-size:12px;font-weight:700;margin-bottom:4px">قائمة خطوات التسليم</div>
+            <div class="checklist-item">
+              <div class="check-circle done">✓</div>
+              <div class="check-label">الوصول إلى الوجهة</div>
+              <div class="check-time">14:20</div>
+            </div>
+            <div class="checklist-item">
+              <div class="check-circle done">✓</div>
+              <div class="check-label">التواصل عبر الدردشة</div>
+              <div class="check-time">14:22</div>
+            </div>
+            <div class="checklist-item">
+              <div class="check-circle current">●</div>
+              <div class="check-label" style="color:var(--amana-gold)">اللقاء وتسليم الطرد — الآن</div>
+              <div class="check-time">—</div>
+            </div>
+            <div class="checklist-item">
+              <div class="check-circle"></div>
+              <div class="check-label">تأكيد الاستلام + صورة جيو-تاغ</div>
+              <div class="check-time">—</div>
+            </div>
+            <div class="checklist-item">
+              <div class="check-circle"></div>
+              <div class="check-label">تحويل المبلغ تلقائياً</div>
+              <div class="check-time">—</div>
+            </div>
+            <div class="btn-primary">✅ تأكيد تسليم الطرد والحصول على الأجر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end phones-row -->
+</div><!-- end traveler -->
+
+
+<!-- ========== SENDER FLOW ========== -->
+<div id="sender" class="main-content">
+  <div>
+    <div class="section-title">مسار المرسل</div>
+    <div class="section-desc">6 خطوات من التسجيل حتى تتبع طردك</div>
+  </div>
+
+  <div class="phones-row">
+
+    <!-- S1 -->
+    <div class="phone-container">
+      <div class="phone-label active-step">الخطوة 1 — إنشاء حساب</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header" style="background:#1A5F8A">
+            <div class="screen-title">📦 أرسل طردك</div>
+            <div class="screen-subtitle">إنشاء حساب جديد كمرسل</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot current" style="background:#1A5F8A">1</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">2</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">3</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">4</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="field-group">
+              <span class="field-label">الاسم الكامل</span>
+              <div class="field-input"><span class="icon">👤</span> الاسم الكامل...</div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">رقم الهاتف</span>
+              <div class="field-input"><span class="icon">📱</span> 05XX XXX XXX</div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">البريد الإلكتروني</span>
+              <div class="field-input"><span class="icon">✉️</span> example@mail.com</div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">كلمة المرور</span>
+              <div class="field-input"><span class="icon">🔒</span> ••••••••</div>
+            </div>
+            <div class="checkbox-row">
+              <div class="checkbox"></div>
+              <div class="checkbox-text">الموافقة الصريحة على معالجة البيانات الشخصية</div>
+            </div>
+            <div class="checkbox-row">
+              <div class="checkbox"></div>
+              <div class="checkbox-text">أمن البيانات وحمايتها من التسريب والوصول غير المصرح به</div>
+            </div>
+            <div class="checkbox-row">
+              <div class="checkbox"></div>
+              <div class="checkbox-text"><strong>أُقرّ بصحة محتوى الطرد وأتحمل المسؤولية القانونية الكاملة</strong></div>
+            </div>
+            <div class="btn-primary" style="background:#1A5F8A">إنشاء حساب المرسل 📦</div>
+            <div class="login-link">لديك حساب؟ <span>تسجيل الدخول</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 2 — التحقق KYC</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header" style="background:#1A5F8A">
+            <div class="screen-title">🪪 التحقق من الهوية</div>
+            <div class="screen-subtitle">KYC — مرة واحدة فقط</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot current" style="background:#1A5F8A">2</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">3</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">4</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="upload-zone done">
+              <div class="upload-icon">🪪</div>
+              <div class="upload-text">✅ بطاقة التعريف الوطنية — وجه وخلف</div>
+            </div>
+            <div class="upload-zone">
+              <div class="upload-icon">🤳</div>
+              <div class="upload-text">صورة شخصية للمرسل (Selfie)</div>
+            </div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:6px">هل ستحضر شخصياً لجلسة التحقق؟</div>
+            <div class="checkbox-row" style="border-color:var(--amana-green)">
+              <div class="checkbox checked">✓</div>
+              <div class="checkbox-text"><strong>نعم، سأحضر شخصياً</strong></div>
+            </div>
+            <div class="checkbox-row">
+              <div class="checkbox"></div>
+              <div class="checkbox-text">لا، سأرسل نائباً (يتطلب توكيل رسمي مصدق)</div>
+            </div>
+            <div class="alert-info">
+              <div class="alert-icon">⏱️</div>
+              <div class="alert-text">سيتم مراجعة هويتك خلال 24 ساعة. ستتلقى إشعاراً فور التحقق.</div>
+            </div>
+            <div class="btn-primary" style="background:#1A5F8A">إرسال للمراجعة 📤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 3 — تفاصيل الطرد</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header" style="background:#1A5F8A">
+            <div class="screen-title">📦 تفاصيل طردي</div>
+            <div class="screen-subtitle">صف محتوى طردك بدقة</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot current" style="background:#1A5F8A">3</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">4</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <div class="field-group">
+                <span class="field-label">من (ولاية)</span>
+                <div class="field-input filled"><span>🇩🇿</span> الجزائر</div>
+              </div>
+              <div class="field-group">
+                <span class="field-label">إلى (دولة)</span>
+                <div class="field-input filled"><span>🇫🇷</span> فرنسا</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <div class="field-group">
+                <span class="field-label">الوزن (كغ)</span>
+                <div class="field-input filled">3.5 كغ ⚖️</div>
+              </div>
+              <div class="field-group">
+                <span class="field-label">الأبعاد (سم)</span>
+                <div class="field-input">30×20×15</div>
+              </div>
+            </div>
+            <div>
+              <span class="field-label">نوع المحتوى</span>
+              <div class="content-type-grid">
+                <div class="content-chip selected">👗 ملابس</div>
+                <div class="content-chip">📄 وثائق</div>
+                <div class="content-chip">🎁 هدايا</div>
+                <div class="content-chip">👜 أغراض</div>
+                <div class="content-chip">💊 طبي</div>
+                <div class="content-chip">📚 كتب</div>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">القيمة التقديرية (دج)</span>
+              <div class="field-input filled">45,000 دج 💰</div>
+            </div>
+            <div class="alert-success" style="font-size:10px">✅ القيمة ضمن حد الإعفاء (150,000 دج)</div>
+            <div>
+              <span class="field-label">صور المحتوى الإلزامية (3 صور)</span>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">
+                <div style="background:#E0F5ED;border-radius:8px;height:50px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1.5px solid var(--amana-green)">🖼️</div>
+                <div style="background:#E0F5ED;border-radius:8px;height:50px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1.5px solid var(--amana-green)">🖼️</div>
+                <div style="background:#F0F4F2;border-radius:8px;height:50px;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px dashed var(--border)">➕</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--amana-green-pale);border-radius:8px;padding:10px 12px;border:1.5px solid var(--amana-green)">
+              <div style="font-size:11px;font-weight:700">🛡️ تأمين إضافي (إجباري)</div>
+              <div style="background:var(--amana-green);color:white;border-radius:12px;padding:3px 10px;font-size:10px;font-weight:700">مُفعَّل ✓</div>
+            </div>
+            <div class="btn-primary" style="background:#1A5F8A">🔍 ابحث عن مسافر</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 4 — اختيار مسافر</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header" style="background:#1A5F8A">
+            <div class="screen-title">✈️ اختر مسافرك</div>
+            <div class="screen-subtitle">مسافرون متاحون على نفس وجهتك</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot current" style="background:#1A5F8A">4</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="request-card" style="border-color:#1A5F8A">
+              <div class="sender-info">
+                <div class="avatar" style="border-color:#1A5F8A">✈️</div>
+                <div style="flex:1">
+                  <div style="font-size:12px;font-weight:700">أحمد بن علي</div>
+                  <div class="verified-badge">✅ موثق — 12 رحلة</div>
+                </div>
+                <div class="stars">★★★★★</div>
+              </div>
+              <div class="info-row">
+                <div class="info-chip">✈️ Air Algérie AH1024</div>
+              </div>
+              <div class="info-row">
+                <div class="info-chip">📅 20/05 — 09:30</div>
+                <div class="info-chip">⚖️ 10 كغ متاح</div>
+              </div>
+              <div class="info-row">
+                <div class="info-chip">🇩🇿 الجزائر → 🇫🇷 CDG</div>
+              </div>
+              <div class="action-row">
+                <button class="btn-accept" style="background:#1A5F8A">✓ اختيار</button>
+                <button class="btn-reject" style="background:#EBF5FB;color:#1A5F8A;border-color:#AED6F1">💬 تواصل</button>
+              </div>
+            </div>
+            <div class="verify-card">
+              <div style="font-size:11px;font-weight:700;color:#1A5F8A;margin-bottom:8px">📍 بطاقة موعد التسليم</div>
+              <div class="info-row">
+                <div class="info-chip">📍 نقطة Amana — مطار هواري بومدين</div>
+              </div>
+              <div class="info-row">
+                <div class="info-chip">📅 20/05/2026</div>
+                <div class="info-chip">🕐 07:30 ص</div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);margin-top:4px">⚡ قبل صعود المسافر بوقت كافٍ</div>
+            </div>
+            <div class="alert-info">
+              <div class="alert-icon">ℹ️</div>
+              <div class="alert-text">5 إجراءات إلزامية في جلسة التحقق: وثائق + فتح الطرد + تصوير + توقيع اتفاقية + ختم أمني</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 5 — الدفع</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header" style="background:#1A5F8A">
+            <div class="screen-title">💳 تفاصيل الدفع</div>
+            <div class="screen-subtitle">تسعير ذكي شفاف</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot current" style="background:#1A5F8A">5</div>
+            <div class="step-arrow"></div>
+            <div class="step-dot pending">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="verify-card">
+              <div style="font-size:11px;font-weight:700;margin-bottom:6px">ملخص الطلب</div>
+              <div class="info-row">
+                <div class="info-chip">✈️ أحمد بن علي</div>
+                <div class="info-chip">🇩🇿→🇫🇷 CDG</div>
+              </div>
+              <div class="info-row">
+                <div class="info-chip">📅 20/05 09:30</div>
+                <div class="info-chip">⚖️ 3.5 كغ</div>
+                <div class="info-chip">👗 ملابس</div>
+              </div>
+            </div>
+            <div class="price-card">
+              <div style="font-size:11px;font-weight:700;margin-bottom:8px">تفصيل السعر</div>
+              <div class="price-row">
+                <span>أجر النقل (3.5 كغ × الجزائر–باريس)</span>
+                <span class="price-value">5,900 دج</span>
+              </div>
+              <div class="price-row">
+                <span>عمولة Amana DZ (20%)</span>
+                <span class="price-value">1,180 دج</span>
+              </div>
+              <div class="price-row">
+                <span>تأمين الطرد (حسب القيمة)</span>
+                <span class="price-value">320 دج</span>
+              </div>
+              <div class="price-row">
+                <span>TVA 19%</span>
+                <span class="price-value">1,368 دج</span>
+              </div>
+              <div class="price-row total">
+                <span>المجموع الإجمالي</span>
+                <span>8,768 دج</span>
+              </div>
+              <div class="savings-badge">✅ وفرت ~31,232 دج مقارنة بـ DHL</div>
+            </div>
+            <div style="font-size:11px;font-weight:700;margin-bottom:6px">طريقة الدفع</div>
+            <div class="payment-option selected">
+              <div class="payment-logo" style="background:#F9E79F;color:#7D6608">بريد</div>
+              <div style="font-size:12px;font-weight:600">BaridiMob</div>
+              <div class="radio-dot selected"></div>
+            </div>
+            <div class="payment-option">
+              <div class="payment-logo" style="background:#AED6F1;color:#1A5276">CIB</div>
+              <div style="font-size:12px;font-weight:600">بطاقة CIB</div>
+              <div class="radio-dot"></div>
+            </div>
+            <div class="payment-option">
+              <div class="payment-logo" style="background:#FADBD8;color:#922B21">💵</div>
+              <div style="font-size:12px;font-weight:600">دفع يدوي (جلسة التحقق)</div>
+              <div class="radio-dot"></div>
+            </div>
+            <div style="font-size:10px;color:var(--amana-blue);text-align:center;text-decoration:underline;cursor:pointer;margin-top:4px">⚠️ تنويه هام حول التسعير والتسليم</div>
+            <div class="alert-success">
+              <div style="font-size:10px;color:var(--amana-green-dark)">🔒 المبلغ محجوز لدى Amana DZ (Escrow) — يُحرَّر بعد تأكيد الاستلام</div>
+            </div>
+            <div class="btn-primary" style="background:#1A5F8A">✅ تأكيد الطلب والدفع</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="phone-container">
+      <div class="phone-label">الخطوة 6 — تتبع الطرد</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-header" style="background:#1A5F8A">
+            <div class="screen-title">📍 تتبع طردي</div>
+            <div class="screen-subtitle">متابعة كاملة وشفافة</div>
+          </div>
+          <div class="progress-bar">
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot done" style="background:#1A5F8A">✓</div>
+            <div class="step-arrow done" style="background:#1A5F8A"></div>
+            <div class="step-dot current" style="background:#1A5F8A">6</div>
+          </div>
+          <div class="screen-body">
+            <div class="tracking-card" style="border-color:#1A5F8A">
+              <div class="tracking-id">📦 رقم التتبع: TRK-2026-487291</div>
+              <div class="tracking-status">🟡 في رحلة الطيران</div>
+              <div class="timeline">
+                <div class="timeline-item done">
+                  <div class="timeline-dot done">✓</div>
+                  <div class="timeline-content">
+                    <div class="timeline-title">قبول الطلب من المسافر</div>
+                    <div class="timeline-time">19/05 — 18:45</div>
+                  </div>
+                </div>
+                <div class="timeline-item done">
+                  <div class="timeline-dot done">✓</div>
+                  <div class="timeline-content">
+                    <div class="timeline-title">التحقق بواسطة Amana DZ</div>
+                    <div class="timeline-time">20/05 — 07:38</div>
+                  </div>
+                </div>
+                <div class="timeline-item done">
+                  <div class="timeline-dot done">✓</div>
+                  <div class="timeline-content">
+                    <div class="timeline-title">التسليم للمسافر — نقطة Amana</div>
+                    <div class="timeline-time">20/05 — 07:55</div>
+                  </div>
+                </div>
+                <div class="timeline-item done">
+                  <div class="timeline-dot current">✈️</div>
+                  <div class="timeline-content">
+                    <div class="timeline-title">إقلاع الطائرة — AH1024</div>
+                    <div class="timeline-time">20/05 — 09:30</div>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">🛬</div>
+                  <div class="timeline-content">
+                    <div class="timeline-title">الوصول إلى الوجهة</div>
+                    <div class="timeline-time">في انتظار التأكيد</div>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">📦</div>
+                  <div class="timeline-content">
+                    <div class="timeline-title">تأكيد الاستلام</div>
+                    <div class="timeline-time">—</div>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">💳</div>
+                  <div class="timeline-content">
+                    <div class="timeline-title">تحويل المبلغ للمسافر</div>
+                    <div class="timeline-time">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="gps-note">
+              ℹ️ نظام GPS الحقيقي قيد التطوير — التتبع الحالي عبر تأكيدات رسمية موثّقة
+            </div>
+            <div class="btn-primary" style="background:#1A5F8A">💬 فتح الدردشة الثلاثية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== ADMIN PANEL ========== -->
+<div id="admin" class="main-content">
+  <div>
+    <div class="section-title">لوحة إدارة Amana DZ</div>
+    <div class="section-desc">مركز التحكم والمراقبة الكاملة للعمليات</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="admin-stat-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📦</div>
+      <div class="stat-value">127</div>
+      <div class="stat-label">عملية نشطة</div>
+      <div class="stat-change">↑ 18% هذا الأسبوع</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-icon">💰</div>
+      <div class="stat-value">284K</div>
+      <div class="stat-label">إيرادات الشهر (دج)</div>
+      <div class="stat-change">↑ 12% عن الشهر الماضي</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-icon">👥</div>
+      <div class="stat-value">1,842</div>
+      <div class="stat-label">مستخدمون مسجلون</div>
+      <div class="stat-change">↑ 34 مستخدم اليوم</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-value">3</div>
+      <div class="stat-label">تنبيهات تحتاج مراجعة</div>
+      <div class="stat-change" style="color:var(--amana-red)">● تتطلب استجابة فورية</div>
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <!-- LEFT -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+
+      <!-- ACTIVE OPS TABLE -->
+      <div class="admin-card">
+        <div class="admin-card-title">
+          العمليات النشطة — اليوم
+          <button style="background:var(--amana-green);color:white;border:none;border-radius:8px;padding:6px 14px;font-family:Cairo,sans-serif;font-size:12px;cursor:pointer">+ جلسة تحقق جديدة</button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>رقم التتبع</th>
+              <th>المرسل</th>
+              <th>المسافر</th>
+              <th>الوجهة</th>
+              <th>الحالة</th>
+              <th>الإجراء</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700;color:var(--amana-green)">TRK-2026-487291</td>
+              <td>فاطمة بوعلي</td>
+              <td>أحمد بن علي</td>
+              <td>🇩🇿→🇫🇷</td>
+              <td><span class="status-pill active">✈️ في الطيران</span></td>
+              <td><button style="background:var(--amana-blue-light);color:var(--amana-blue);border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">عرض</button></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--amana-gold)">TRK-2026-487299</td>
+              <td>كريم مسعود</td>
+              <td>سارة بن موسى</td>
+              <td>🇩🇿→🇪🇸</td>
+              <td><span class="status-pill pending">🕐 جلسة التحقق</span></td>
+              <td><button style="background:var(--amana-green-pale);color:var(--amana-green);border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;font-weight:700">بدء الجلسة</button></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700">TRK-2026-487280</td>
+              <td>يوسف العربي</td>
+              <td>منى حمزة</td>
+              <td>🇩🇿→🇫🇷</td>
+              <td><span class="status-pill completed">✅ مكتملة</span></td>
+              <td><button style="background:#F0F4F2;color:var(--text-muted);border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">أرشيف</button></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;color:var(--amana-red)">TRK-2026-487305</td>
+              <td>نور بلعيد</td>
+              <td>—</td>
+              <td>🇩🇿→🇫🇷</td>
+              <td><span class="status-pill flagged">🚨 مرفوض</span></td>
+              <td><button style="background:var(--amana-red-light);color:var(--amana-red);border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">تفاصيل</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CHAT MONITOR -->
+      <div class="admin-card">
+        <div class="admin-card-title">مراقبة الدردشات الثلاثية</div>
+        <div class="chat-container">
+          <div class="chat-header">
+            <div style="font-size:18px">💬</div>
+            <div>
+              <div style="font-size:12px;font-weight:700">TRK-2026-487291</div>
+              <div style="font-size:10px;opacity:0.7">فاطمة بوعلي + أحمد بن علي + Amana DZ</div>
+            </div>
+          </div>
+          <div class="chat-body">
+            <div class="chat-msg amana">🤖 تذكير: جلسة التحقق غداً الساعة 07:30 — نقطة Amana المطار</div>
+            <div class="chat-msg sender">
+              أوكي شكراً، سأكون حاضرة ✅
+              <div class="chat-time">19/05 — 20:14 | فاطمة (مرسلة)</div>
+            </div>
+            <div class="chat-msg traveler">
+              وأنا كذلك، سأكون هناك الساعة 07:20
+              <div class="chat-time">19/05 — 20:18 | أحمد (مسافر)</div>
+            </div>
+            <div class="chat-msg amana">✈️ تم تأكيد الإقلاع — AH1024 الجزائر→باريس</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+
+      <!-- ALERTS -->
+      <div class="admin-card">
+        <div class="admin-card-title">🔔 تنبيهات عاجلة</div>
+        <div class="alert-item urgent">
+          <div style="font-size:20px">🚨</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--amana-red)">مشكلة جمركية — TRK-487305</div>
+            <div style="font-size:11px;color:var(--text-secondary)">المسافر أفاد بوجود مشكلة في مطار باريس. تدخل فوري مطلوب.</div>
+            <button style="background:var(--amana-red);color:white;border:none;border-radius:6px;padding:5px 12px;font-size:11px;margin-top:6px;cursor:pointer;font-family:Cairo,sans-serif">تدخل الآن</button>
+          </div>
+        </div>
+        <div class="alert-item info">
+          <div style="font-size:20px">🪪</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#1A5F8A">KYC — 7 طلبات في الانتظار</div>
+            <div style="font-size:11px;color:var(--text-secondary)">7 مستخدمين جدد بانتظار مراجعة الهوية (خلال 24 ساعة)</div>
+          </div>
+        </div>
+        <div class="alert-item success">
+          <div style="font-size:20px">✅</div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--amana-green)">TRK-487280 — اكتملت بنجاح</div>
+            <div style="font-size:11px;color:var(--text-secondary)">تم التسليم وتحويل 6,800 دج للمسافر تلقائياً</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KYC QUEUE -->
+      <div class="admin-card">
+        <div class="admin-card-title">🪪 قائمة مراجعة الهوية</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#F8FAF9;border-radius:10px;border:1px solid var(--border)">
+            <div class="avatar">👤</div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:700">نور الهدى شريفي</div>
+              <div style="font-size:10px;color:var(--text-muted)">مرسلة — 2 ساعة</div>
+            </div>
+            <div style="display:flex;gap:4px">
+              <button style="background:var(--amana-green);color:white;border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">✓ قبول</button>
+              <button style="background:var(--amana-red-light);color:var(--amana-red);border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">✗ رفض</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;padding:10px;background:#F8FAF9;border-radius:10px;border:1px solid var(--border)">
+            <div class="avatar">👤</div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:700">عمر بلعباس</div>
+              <div style="font-size:10px;color:var(--text-muted)">مسافر — 5 ساعات</div>
+            </div>
+            <div style="display:flex;gap:4px">
+              <button style="background:var(--amana-green);color:white;border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">✓ قبول</button>
+              <button style="background:var(--amana-red-light);color:var(--amana-red);border:none;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">✗ رفض</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS MINI -->
+      <div class="admin-card">
+        <div class="admin-card-title">📊 إحصائيات سريعة</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px">
+            <span style="color:var(--text-muted)">معدل النجاح</span>
+            <span style="font-weight:700;color:var(--amana-green)">97.3%</span>
+          </div>
+          <div style="background:var(--border);border-radius:4px;height:6px"><div style="background:var(--amana-green);width:97%;height:100%;border-radius:4px"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px">
+            <span style="color:var(--text-muted)">متوسط التقييم</span>
+            <span style="font-weight:700;color:var(--amana-gold)">4.8 ★</span>
+          </div>
+          <div style="background:var(--border);border-radius:4px;height:6px"><div style="background:var(--amana-gold);width:96%;height:100%;border-radius:4px"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px">
+            <span style="color:var(--text-muted)">الجزائر → فرنسا</span>
+            <span style="font-weight:700;color:var(--amana-blue)">68% من الرحلات</span>
+          </div>
+          <div style="background:var(--border);border-radius:4px;height:6px"><div style="background:var(--amana-blue);width:68%;height:100%;border-radius:4px"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(tab) {
+  document.querySelectorAll('.main-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
